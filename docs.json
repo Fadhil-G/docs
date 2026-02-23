@@ -1,0 +1,87 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "name": "Shirikia",
+  "colors": {
+    "primary": "#d77843",
+    "light": "#e78952",
+    "dark": "#c06830"
+  },
+  "favicon": "/favicon.svg",
+  "font": {
+    "headings": {
+      "family": "Noto Sans",
+      "weight": 600
+    },
+    "body": {
+      "family": "Noto Sans",
+      "weight": 400
+    }
+  },
+  "rounded": "relaxed",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "index",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Shirikia DAO",
+            "pages": [
+              "shirikiaDAO",
+              "governance"
+            ]
+          },
+          {
+            "group": "Sub DAOs",
+            "pages": [
+              "buffet-dao",
+              "mother-theresa-dao",
+              "wechezaji"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/shirikia",
+          "icon": "github"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Launch App",
+      "href": "https://shirikia.app"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "cursor"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/shirikia"
+    }
+  }
+}
