@@ -28,37 +28,6 @@ Want to start your own savings group? You can create one in minutes.
 
 You become the first member and the group creator automatically.
 
-## Save with your group
-
-Once you are a member of a Sacco, you can deposit funds into the group savings pool.
-
-1. Open your Sacco.
-2. Go to the **Savings** section.
-3. Enter the amount you want to deposit.
-4. Confirm your deposit.
-
-Your contribution adds to the group's total savings balance.
-
-## Borrow from your group
-
-Saccos offer loan packages that members can borrow from. Each package has its own interest rate and repayment terms.
-
-### View loan packages
-
-Open your Sacco and go to **Loan Packages** to see what is available. Each package shows:
-
-- Package name
-- Interest rate
-- Repayment duration (in months)
-- Description
-
-### Apply for a loan
-
-1. Select the loan package you want.
-2. Enter the **amount** you need.
-3. Submit your loan request.
-
-Your request goes to the group creator for approval.
 
 ## Managing your Sacco (group creators)
 
@@ -72,18 +41,6 @@ For private Saccos, new members need your approval:
 2. Review each request.
 3. **Approve** or **reject** as needed.
 
-### Approve loan requests
-
-When a member applies for a loan:
-
-1. Go to the **Loans** section of your Sacco.
-2. Review the request details.
-3. **Approve** or leave it pending.
-
-### Manage loan packages
-
-You can create, update, or remove loan packages to control what borrowing options are available to your group.
-
 ### Update group settings
 
 - Change the Sacco's **name** or **description**
@@ -94,9 +51,9 @@ You can create, update, or remove loan packages to control what borrowing option
   Deleting a Sacco is only possible when all members (except you) have withdrawn their funds and have no active loans.
 </Warning>
 
-## On-chain governance (optional)
+## Governance
 
-Saccos can optionally set up **on-chain governance** — giving members the power to vote on group decisions using blockchain-based proposals. Every vote is recorded on the blockchain and cannot be altered.
+Wechezaji uses **on-chain governance** only — all decisions are recorded on the blockchain. There is no separate off-chain voting system. Every Sacco can choose its own parameters (like voting period and quorum), but the core process is always fully on-chain.
 
 The governance system works the same way as the main [Shirikia DAO governance](/governance) — the same proposal lifecycle, voting, delegation, and execution process. The only difference is that it applies to your Sacco's decisions instead of the platform as a whole.
 
@@ -113,26 +70,12 @@ When creating the token you will provide:
 - **Token name** — a human-readable name for the token (e.g. "Umoja Chama Token")
 - **Token symbol** — a short ticker (e.g. "UCT")
 - **Initial supply** — how many tokens to mint at creation
-- **Recipient** — who receives the initial tokens (usually the group creator, who then distributes them to members)
+- **Recipient to mint** — who receives the initial tokens (usually the group creator, who then distributes them to members)
+- **Owner address** — the address that controls admin actions for the token (normally the Sacco creator)
+
+In most cases, the **recipient** and **owner** will automatically be filled in with your currently connected wallet address. You can change them if you want someone else to hold or manage the initial tokens.
 
 **Why does a Sacco need a token?** The token is how the system knows who is allowed to vote and how much voting power each member has. Owning more tokens means more voting power.
-
-### Distribute tokens to members
-
-After creating the token, the group creator holds the entire initial supply. The next step is to **mint and distribute tokens** to Sacco members so they can participate in governance.
-
-As the group creator, you can mint tokens to any member's wallet address. This is how you bring members into the voting system — a member without tokens cannot delegate or vote.
-
-1. Go to your Sacco's **Governance** section.
-2. Select **Mint Tokens**.
-3. Enter the member's **wallet address** and the **amount** of tokens to give them.
-4. Confirm the transaction in your wallet.
-
-You can distribute tokens however your group agrees — equal amounts to everyone, proportional to each member's savings contribution, or any other arrangement. You can also mint additional tokens later as new members join.
-
-<Tip>
-  Only the group creator (the person who deployed the token) can mint and distribute tokens. Regular members cannot mint tokens for themselves.
-</Tip>
 
 ### Step 2: Set up the voting system (DAO)
 
@@ -144,14 +87,14 @@ You will be asked for the following parameters:
 |---|---|
 | **Voting delay** | How long to wait after a proposal is created before voting opens. This gives members time to read and discuss the proposal before anyone can vote. Measured in blocks (each block is roughly 2 seconds on Base). For example, a voting delay of 150 blocks is about 5 minutes. |
 | **Voting period** | How long the voting window stays open. Once voting starts, members have this much time to cast their votes. Also measured in blocks. For example, 21600 blocks is roughly 12 hours. |
-| **Proposal threshold** | The minimum number of tokens someone must hold to create a proposal. This prevents spam — only members with enough stake in the group can put something up for a vote. Set this to 0 if you want any token holder to be able to propose. |
+| **Proposal threshold** | The minimum amount of **delegated tokens** a member must have to create a proposal. This prevents spam — only members with enough voting power can put something up for a vote. Set this to 0 if you want any token holder to be able to propose. |
 | **Quorum numerator** | The minimum percentage of total voting power that must participate for a vote to count. For example, if you set this to **30**, then at least 30% of all voting power must cast a vote, otherwise the proposal fails regardless of the result. This ensures decisions are not made by a tiny fraction of the group. |
 
 <Tip>
   **Example setup for a small Chama of 10 members:**
-  - Voting delay: **150** (about 5 minutes to review)
-  - Voting period: **21600** (about 12 hours to vote)
-  - Proposal threshold: **1** (any token holder can propose)
+  - Voting delay: **60** (about 1 minutes for voting to start)
+  - Voting period: **7200** (about 12 hours to vote)
+  - Proposal threshold: **0** (any token holder can propose)
   - Quorum numerator: **50** (at least half the group must vote)
 </Tip>
 
@@ -171,14 +114,45 @@ After the token and DAO are set up, there is one important step every member mus
 **How to delegate:**
 
 1. Go to your Sacco's **Governance** section.
-2. Click **Delegate**.
+2. Scroll down to the **Members** section — the delegate controls live just below the members list.
+3. Click **Delegate**.
 3. Choose **yourself** or enter another member's wallet address.
 4. Confirm the transaction in your wallet.
 
 After delegating, your voting power will match your token balance and you are ready to participate in proposals.
+
+### Step 4: Distribute tokens to members
+
+Once the DAO is created and delegation is understood, you can **mint and distribute tokens** to Sacco members so they can participate in governance.
+
+As the group creator, you can mint tokens to any member's wallet address. This is how you bring members into the voting system — a member without tokens cannot delegate or vote.
+
+1. Go to your Sacco's **Governance** section.
+2. Select **Mint Tokens**.
+3. Enter the member's **wallet address** and the **amount** of tokens to give them.
+4. Confirm the transaction in your wallet.
+
+You can distribute tokens however your group agrees — equal amounts to everyone, proportional to each member's savings contribution, or any other arrangement. You can also mint additional tokens later as new members join.
+
+<Tip>
+  Only the group creator (the person who deployed the token) can mint and distribute tokens. Regular members cannot mint tokens for themselves. After your Sacco and DAO are fully set up, you will see a **Mint Tokens** tab — this appears only for the Sacco creator (DAO admin).
+</Tip>
 
 ### Creating proposals and voting
 
 Once governance is set up, any member who meets the proposal threshold can create proposals, and all token holders who have delegated can vote. The process works exactly the same as [Shirikia platform governance](/governance) — see that page for full details on creating proposals, what each field means, and how voting works.
 
 The governance page for your Sacco shows all active and past proposals, vote counts, your token balance, your voting power, and the group treasury balance.
+
+<Note>
+  Governance tokens in Wechezaji exist **only** for voting and decision-making inside the DAO. They are not designed as a currency and, by default, do not have real-world purchasing power because they are not given liquidity. If you are interested in adding liquidity for a token, reach out to the team at **admin@shirikia.com** to discuss possible arrangements.
+</Note>
+
+## Quick governance cheatsheet
+
+- **Token name & symbol**: Just the name and short code for your Sacco’s vote token (e.g. Umoja Chama Token / UCT).
+- **Recipient to mint & owner address**: Who gets the first batch of tokens and who controls admin actions — usually your own connected wallet.
+- **Mint Tokens tab**: Shows only for the Sacco creator after the DAO is set up; use it to give tokens to members so they can delegate and vote.
+- **Proposal threshold**: Minimum **delegated tokens** needed to create a proposal — set higher to limit who can propose, or 0 so any token holder can.
+- **Delegation**: Done under the **Members** section; without delegating, your voting power is 0 even if you hold tokens.
+- **Voting**: For / Against / Abstain — your voting power is exactly how many tokens have been delegated to your address (visible in both the Sacco and main dashboard).

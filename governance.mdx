@@ -61,7 +61,7 @@ Before you can vote, you need to **delegate** your voting power. This is a one-t
 
 ## Create a proposal
 
-Any token holder who meets the **proposal threshold** (the minimum number of tokens required) can create a proposal. Here is what you need to fill in:
+Any token holder who meets the **proposal threshold** (the minimum amount of **delegated tokens** required) can create a proposal. Here is what you need to fill in:
 
 ### Proposal fields
 
@@ -84,6 +84,10 @@ Any token holder who meets the **proposal threshold** (the minimum number of tok
 4. Submit the proposal and confirm the transaction in your wallet.
 
 After submission, the proposal enters the **Pending** stage and waits for the voting delay to pass before voting opens.
+
+<Note>
+  When you open the **Create Proposal** form for the first time, the **targets**, **values**, and **calldata** sections are empty. This is normal — you add actions step by step, and the app shows you exactly what will be executed when the proposal passes.
+</Note>
 
 ## Vote on a proposal
 
@@ -116,7 +120,13 @@ Every proposal goes through the same stages:
 On the Governance page you can see:
 
 - **Your token balance** — how many governance tokens you hold
-- **Your voting power** — your current delegated voting power
+- **Your voting power** — your current delegated voting power (the amount of tokens you or someone else has delegated to your address)
 - **Active proposals** — what is currently up for a vote
 - **Past proposals** — the history of all proposals and their outcomes
 - **Treasury balance** — the funds held by the DAO's treasury (for Wechezaji Saccos)
+
+Your voting power is also visible on your Shirikia dashboard, so you can always see how many tokens are currently counting toward your votes.
+
+<Note>
+  Governance tokens in Shirikia and its sub-DAOs exist **solely for governance**. They are meant for voting and decision-making, not as a currency. By default they do not have real-world purchasing power because they are not given liquidity. If you are interested in setting up liquidity for a token, email **admin@shirikia.com** to discuss possible arrangements.
+</Note>

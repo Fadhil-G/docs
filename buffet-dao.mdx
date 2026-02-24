@@ -4,50 +4,20 @@ description: "Grow your money with investment packages or earn yield in the on-c
 icon: "chart-line"
 ---
 
-Buffet DAO is Shirikia's investment module. It offers two ways to grow your money — structured **investment packages** and an **on-chain savings pool** that earns interest over time.
-
-## Investment packages
-
-Investment packages are pre-configured options with set durations and expected returns. They are a simple way to put your money to work.
-
-### How to invest
-
-1. Go to the **Investments** page.
-2. Browse the available packages — each one shows the minimum amount, duration, and expected return.
-3. Select a package and enter your **investment amount**.
-4. Confirm to create your investment.
-
-### Track your investments
-
-Head to **My Investments** to see all your active and completed investments, including:
-
-- The package you invested in
-- Amount invested
-- Start date and maturity date
-- Current status
-
-### Investment statuses
-
-| Status | What it means |
-|---|---|
-| **Active** | Your investment is running and growing |
-| **Completed** | The investment has matured |
-| **Withdrawn** | You withdrew your investment early |
+Buffet DAO is Shirikia's investment module. It focuses on a single, simple product: an **on-chain USDC savings pool** that earns interest over time.
 
 ## On-chain savings pool
 
-The savings pool is an on-chain feature that lets you deposit **USDC** (a stablecoin pegged to the US dollar) and earn interest over time.
-
 <Info>
-  This feature requires a **connected wallet** with USDC on the Base network.
+  Buffet DAO currently supports investing **USDC** only, on the Base network.
 </Info>
 
 ### How it works
 
 1. You deposit USDC into the savings pool.
-2. You receive **bUSDC** — a receipt token that represents your deposit.
-3. Your deposit earns interest continuously.
-4. When you withdraw, your bUSDC is exchanged back for your original USDC **plus** the interest you earned.
+2. You receive **bUSDC** — a token that represents your share of the pool.
+3. Your position in the pool earns interest continuously over time.
+4. When you withdraw, your bUSDC is exchanged back for your original USDC **plus** the interest you have earned.
 
 ### Deposit into the pool
 
@@ -71,6 +41,6 @@ You receive your original USDC plus any interest earned since your deposit.
 On the Savings Pool page you can see:
 
 - **Your principal** — the amount you deposited
-- **Accrued interest** — how much interest you have earned
-- **Total value** — the current USDC value of your position
-- **Current annual rate** — the yearly interest rate
+- **Accrued interest** — how much interest you have earned so far
+- **Total value** — the current USDC value of your position (principal + interest)
+- **Current annual rate** — the yearly interest rate applied by the pool
